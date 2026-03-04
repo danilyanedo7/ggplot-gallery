@@ -1,0 +1,26 @@
+[
+  {
+    "listing": "/plots/composition/index.html",
+    "items": []
+  },
+  {
+    "listing": "/plots/distributions/index.html",
+    "items": [
+      "/plots/distributions/violin-grouped.html"
+    ]
+  },
+  {
+    "listing": "/plots/geospatial/index.html",
+    "items": [
+      "/plots/geospatial/choropleth-sf.html"
+    ]
+  },
+  {
+    "listing": "/plots/relationships/index.html",
+    "items": []
+  },
+  {
+    "listing": "/plots/time-series/index.html",
+    "items": []
+  }
+]

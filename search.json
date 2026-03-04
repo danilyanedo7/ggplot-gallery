@@ -1,0 +1,170 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "What is this?",
+    "section": "",
+    "text": "A personal, opinionated reference collection of ggplot2 charts built in R. Every entry is a self-contained, reproducible example — copy the code, run it, and it works."
+  },
+  {
+    "objectID": "about.html#how-to-use-it",
+    "href": "about.html#how-to-use-it",
+    "title": "What is this?",
+    "section": "How to use it",
+    "text": "How to use it\nEach plot page contains:\n\nA short description of when and why to use the chart type\nA metadata strip listing packages, data source, and taxonomy tags\nA runnable code chunk (folded by default — click Show code to expand)\nKey coding notes explaining non-obvious decisions\nVariations and links to related charts"
+  },
+  {
+    "objectID": "about.html#tech-stack",
+    "href": "about.html#tech-stack",
+    "title": "What is this?",
+    "section": "Tech stack",
+    "text": "Tech stack\n\n\n\nTool\nPurpose\n\n\n\n\nQuarto\nSite engine, code folding, listings\n\n\nggplot2\nAll charts\n\n\nsf\nGeospatial geometry\n\n\nBootstrap 5 (cosmo) + custom SCSS\nStyling\n\n\nGitHub Actions + GitHub Pages\nCI/CD deployment"
+  },
+  {
+    "objectID": "about.html#contributing",
+    "href": "about.html#contributing",
+    "title": "What is this?",
+    "section": "Contributing",
+    "text": "Contributing\nSpotted an error or want to suggest a chart type? Open an issue on GitHub."
+  },
+  {
+    "objectID": "plots/composition/index.html",
+    "href": "plots/composition/index.html",
+    "title": "Composition",
+    "section": "",
+    "text": "No matching items"
+  },
+  {
+    "objectID": "plots/distributions/index.html",
+    "href": "plots/distributions/index.html",
+    "title": "Distributions",
+    "section": "",
+    "text": "toc: true\n\n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html",
+    "href": "plots/geospatial/choropleth-sf.html",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "",
+    "text": "Packages\n    ggplot2, sf, dplyr, scales\n  \n  \n    Data\n    \n      rnaturalearth\n      (CC-BY)\n    \n  \n  \n    Tags\n    \n      choropleth\n      sf\n      geospatial"
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html#what-this-chart-shows",
+    "href": "plots/geospatial/choropleth-sf.html#what-this-chart-shows",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "What this chart shows",
+    "text": "What this chart shows\nA choropleth fills polygons with a colour gradient scaled to a variable. The {sf} package handles all geometry, and geom_sf() slots directly into the ggplot2 layer system — no special projection tricks needed for most cases."
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html#the-plot",
+    "href": "plots/geospatial/choropleth-sf.html#the-plot",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "The plot",
+    "text": "The plot\n\n\nShow code\nif (!requireNamespace(\"pacman\", quietly = TRUE)) install.packages(\"pacman\")\npacman::p_load(ggplot2, sf, dplyr, scales, rnaturalearth, rnaturalearthdata)\n\nus_states &lt;- rnaturalearth::ne_states(country = \"united states of america\",\n                                       returnclass = \"sf\") |&gt;\n  filter(!name %in% c(\"Alaska\", \"Hawaii\"))   \n\n# Fake data so replace with your own join key \nset.seed(42)\npop_data &lt;- tibble::tibble(\n  name    = us_states$name,\n  pop_est = runif(nrow(us_states), 500000, 40000000)\n)\n\nus_map &lt;- us_states |&gt;\n  left_join(pop_data, by = \"name\")\n\nggplot(us_map) +\n  geom_sf(aes(fill = pop_est), colour = \"white\", linewidth = 0.25) +\n  scale_fill_distiller(\n    palette  = \"Blues\",\n    direction = 1,\n    name     = \"Population\",\n    labels   = label_number(scale = 1e-6, suffix = \"M\"),\n    guide    = guide_colorbar(\n      barwidth  = unit(10, \"lines\"),\n      barheight = unit(0.5, \"lines\"),\n      title.position = \"top\",\n      title.hjust    = 0.5\n    )\n  ) +\n  coord_sf(crs = 5070) +     \n  theme_void(base_size = 12) +\n  theme(\n    legend.position   = \"bottom\",\n    legend.title      = element_text(size = 10, face = \"bold\"),\n    legend.text       = element_text(size = 9, colour = \"#6b7280\"),\n    plot.title        = element_text(face = \"bold\", size = 14, hjust = 0,\n                                     margin = margin(b = 4)),\n    plot.subtitle     = element_text(colour = \"#6b7280\", size = 11, hjust = 0,\n                                     margin = margin(b = 16)),\n    plot.caption      = element_text(colour = \"#9ca3af\", size = 9,  hjust = 0),\n    plot.margin       = margin(12, 12, 12, 12)\n  ) +\n  labs(\n    title    = \"Population by US state\",\n    subtitle = \"Simulated data — replace pop_data with your own\",\n    caption  = \"Geometry: Natural Earth · Projection: EPSG:5070\"\n  )\n\n\n\n\n\n\n\n\nFigure 1: Estimated 2022 population by US state. Alaska and Hawaii inset not shown."
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html#key-coding-notes",
+    "href": "plots/geospatial/choropleth-sf.html#key-coding-notes",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "Key coding notes",
+    "text": "Key coding notes\nAlways set a CRS with coord_sf(crs = …). The default (long/lat) distorts large areas. 5070 (Albers Equal Area) is the standard for the continental US. For Europe, try 3035; for world maps, \"+proj=robin\" (Robinson) or \"+proj=moll\" (Mollweide) work well.\nJoin key hygiene. Spatial joins fail silently if key spellings diverge. Use anti_join() after the join to inspect unmatched rows:\nanti_join(pop_data, us_states, by = \"name\")\nColour scales.\n- scale_fill_distiller() (ColorBrewer) — sequential / diverging palettes, print-safe.\n- scale_fill_viridis_c() — perceptually uniform, colour-blind safe.\n- For diverging data centred on zero, use scale_fill_distiller(palette = \"RdBu\") with limits = c(-max_val, max_val).\nlinewidth vs size. In ggplot2 ≥ 3.4, polygon border thickness is linewidth, not size. Using size still works but raises a deprecation warning."
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html#variations-to-try",
+    "href": "plots/geospatial/choropleth-sf.html#variations-to-try",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "Variations to try",
+    "text": "Variations to try\n\nAdd state labels with geom_sf_text(aes(label = postal), size = 2.5).\nUse tigris::states() for US Census-grade boundaries (includes water).\nFor point data over a base map, add a second geom_sf() layer.\nFacet by year with facet_wrap(~year) for small-multiple time comparisons."
+  },
+  {
+    "objectID": "plots/geospatial/choropleth-sf.html#see-also",
+    "href": "plots/geospatial/choropleth-sf.html#see-also",
+    "title": "Choropleth map with sf and ggplot2",
+    "section": "See also",
+    "text": "See also\n\nBubble map — point data sized by a variable\n\nHex-bin map — aggregate spatial density"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "\n    A practical galleryof data visualisations\n  ",
+    "section": "",
+    "text": "Reproducible, annotated ggplot2 examples — from everyday bar charts to\n    spatial choropleth maps. Every plot includes runnable code, package notes,\n    and data source references.\n  \n  Browse all charts →"
+  },
+  {
+    "objectID": "index.html#chart-categories",
+    "href": "index.html#chart-categories",
+    "title": "\n    A practical galleryof data visualisations\n  ",
+    "section": "Chart categories",
+    "text": "Chart categories\n\n  \n    📊Distributions\n  \n  \n    🔵Relationships\n  \n  \n    📈Time Series\n  \n  \n    🥧Composition\n  \n  \n    🗺️Geospatial"
+  },
+  {
+    "objectID": "index.html#latest-additions",
+    "href": "index.html#latest-additions",
+    "title": "\n    A practical galleryof data visualisations\n  ",
+    "section": "Latest additions",
+    "text": "Latest additions\n\n\n  \n    \n    \n      Grouped violin plot\n      Distributions · ggplot2\n    \n  \n\n  \n    \n    \n      Choropleth with sf\n      Geospatial · sf · ggplot2\n    \n  \n\n  \n    \n    \n      Annotated scatter\n      Relationships · ggrepel\n    \n  \n\n  \n    \n    \n      Multi-line time series\n      Time Series · ggplot2"
+  },
+  {
+    "objectID": "plots/geospatial/index.html",
+    "href": "plots/geospatial/index.html",
+    "title": "Geospatial",
+    "section": "",
+    "text": "Choropleth map with sf and ggplot2\n\n\n\nGeospatial\n\n\nAreal data\n\n\n\nA minimal workflow for reading a shapefile, joining data, and rendering a publication-ready choropleth using geom_sf — no external tile service needed.\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "plots/relationships/index.html",
+    "href": "plots/relationships/index.html",
+    "title": "Relationships",
+    "section": "",
+    "text": "No matching items"
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html",
+    "href": "plots/distributions/violin-grouped.html",
+    "title": "",
+    "section": "",
+    "text": "CodeShow All CodeHide All CodeView Source\ntitle: “Grouped violin plot with overlaid box plot” description: &gt; Shows how to layer a half-violin and a narrow box plot to communicate both the full distribution shape and summary statistics simultaneously.\ncategories: - Distributions\n- Continuous data\ntags: [violin, boxplot, ggplot2, gghalves]\npackages: - ggplot2 - gghalves - palmerpenguins - dplyr\ndata: name: “Palmer Penguins” url: “https://allisonhorst.github.io/palmerpenguins/” license: “CC-0”\nimage: ../../assets/img/thumbs/violin-grouped.png\ncode-fold: true\ntoc: true —"
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html#what-this-chart-shows",
+    "href": "plots/distributions/violin-grouped.html#what-this-chart-shows",
+    "title": "",
+    "section": "What this chart shows",
+    "text": "What this chart shows\nA half-violin + box plot combo gives you the best of both worlds:\n\nThe violin reveals the full probability density — useful for spotting multimodality or skew.\nThe box plot provides familiar summary statistics (median, IQR, outliers) anchored at the same x-position.\nSplitting the violin to one side keeps the graphic uncluttered.\n\nUse this when you have a continuous variable split across a small number of groups (2–6 works well)."
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html#the-plot",
+    "href": "plots/distributions/violin-grouped.html#the-plot",
+    "title": "",
+    "section": "The plot",
+    "text": "The plot\n\n\nShow code\nlibrary(ggplot2)\nlibrary(gghalves)\nlibrary(palmerpenguins)\nlibrary(dplyr)\n\nspecies_pal &lt;- c(\n  \"Adelie\"    = \"#2563eb\",\n  \"Chinstrap\" = \"#f59e0b\",\n  \"Gentoo\"    = \"#10b981\"\n)\n\npenguins |&gt;\n  filter(!is.na(body_mass_g)) |&gt;\n  ggplot(aes(x = species, y = body_mass_g, fill = species, colour = species)) +\n  gghalves::geom_half_violin(\n    side        = \"r\",\n    alpha       = 0.25,\n    trim        = FALSE,\n    scale       = \"width\",\n    colour      = NA\n  ) +\n  gghalves::geom_half_boxplot(\n    side         = \"l\",\n    width        = 0.25,\n    outlier.size = 1,\n    alpha        = 0.0,\n    notch        = FALSE,\n    errorbar.draw = TRUE,\n    errorbar.length = 0.15\n  ) +\n  geom_jitter(\n    width = 0.05, size = 0.9, alpha = 0.35, colour = \"grey40\"\n  ) +\n\n  scale_fill_manual(values = species_pal)   +\n  scale_colour_manual(values = species_pal) +\n  theme_minimal(base_size = 13) +\n  theme(\n    legend.position  = \"none\",\n    panel.grid.major.x = element_blank(),\n    axis.title.x     = element_blank(),\n    axis.text        = element_text(colour = \"#374151\"),\n    plot.title       = element_text(face = \"bold\", size = 14, hjust = 0),\n    plot.subtitle    = element_text(colour = \"#6b7280\", size = 11, hjust = 0),\n    plot.caption     = element_text(colour = \"#9ca3af\", size = 9,  hjust = 0)\n  ) +\n\n  labs(\n    title    = \"Penguin body mass by species\",\n    subtitle = \"Palmer Station LTER, Antarctica (2007–2009)\",\n    y        = \"Body mass (g)\",\n    caption  = \"Data: Gorman et al. 2014 via {palmerpenguins}\"\n  )\n\n\n\n\n\n\n\n\nFigure 1: Body mass (g) of three penguin species. Half-violin shows the density estimate; box plot shows median and IQR."
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html#key-coding-notes",
+    "href": "plots/distributions/violin-grouped.html#key-coding-notes",
+    "title": "",
+    "section": "Key coding notes",
+    "text": "Key coding notes\nWhy gghalves? The package adds geom_half_violin() and geom_half_boxplot() which split each geom down the centre, letting you pair them without overlap. Install with install.packages(\"gghalves\").\nLayer order matters. Draw the violin first (bottom layer), then the box plot, then the points. Reversing this buries the data points under the violin fill.\nAccessibility. The palette above is colour-blind-friendly for the most common types of colour vision deficiency. Always pair colour with shape or position when possible."
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html#variations-to-try",
+    "href": "plots/distributions/violin-grouped.html#variations-to-try",
+    "title": "",
+    "section": "Variations to try",
+    "text": "Variations to try\n\nSwap side = \"r\" / \"l\" to mirror the layout.\nReplace geom_jitter with ggbeeswarm::geom_beeswarm() for non-overlapping points.\nFacet by a second variable with facet_wrap(~island).\nUse coord_flip() for horizontal orientation with long category names."
+  },
+  {
+    "objectID": "plots/distributions/violin-grouped.html#see-also",
+    "href": "plots/distributions/violin-grouped.html#see-also",
+    "title": "",
+    "section": "See also",
+    "text": "See also\n\nRidgeline plot — better for many groups (6+)\n\nDensity overlay — full violin without box"
+  },
+  {
+    "objectID": "plots/time-series/index.html",
+    "href": "plots/time-series/index.html",
+    "title": "Time Series",
+    "section": "",
+    "text": "No matching items"
+  }
+]
