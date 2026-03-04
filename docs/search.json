@@ -102,7 +102,7 @@
     "href": "index.html",
     "title": "\n    A practical galleryof data visualisations\n  ",
     "section": "",
-    "text": "Reproducible, annotated ggplot2 examples — from everyday bar charts to\n    spatial choropleth maps. Every plot includes runnable code, package notes,\n    and data source references.\n  \n  Browse all charts →"
+    "text": "Reproducible, annotated ggplot2 examples, from everyday bar charts to\n    spatial choropleth maps. Every plot includes runnable code, package notes,\n    and data source references.\n  \n  Browse all charts →"
   },
   {
     "objectID": "index.html#chart-categories",

@@ -35,8 +35,8 @@ website:
 
 
   page-footer:
-    left: "Built with [Quarto](https://quarto.org) · plots made in R [ggplot2](https://ggplot2.tidyverse.org)"
-    right: "© 2025 Edo Danilyan"
+    left: "Built with love in [Quarto](https://quarto.org) · plots made in R [ggplot2](https://ggplot2.tidyverse.org)"
+    right: "© 2025 [Edo Danilyan](https://edodanilyan.com)"
 
  
   search:

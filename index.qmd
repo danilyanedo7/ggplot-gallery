@@ -13,7 +13,7 @@ code-tools: false
     A practical gallery<br>of data visualisations
   </h1>
   <p style="font-size:1.05rem;color:#4b5563;line-height:1.6;margin-bottom:1.5rem;">
-    Reproducible, annotated ggplot2 examples — from everyday bar charts to
+    Reproducible, annotated ggplot2 examples, from everyday bar charts to
     spatial choropleth maps. Every plot includes runnable code, package notes,
     and data source references.
   </p>
