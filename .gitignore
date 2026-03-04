@@ -1,6 +1,6 @@
 # Quarto build artifacts
 /.quarto/
-/docs/
+
 
 # R
 .Rproj.user/
