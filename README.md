@@ -31,7 +31,3 @@ ggplot-gallery/
 └── .github/workflows/deploy.yml ← CI/CD
 ```
 
-
-git init && git add . && git commit -m "initial"
-git remote add origin https://github.com/danilyanedo7/ggplot-gallery.git
-git push -u origin main
