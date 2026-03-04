@@ -28,7 +28,7 @@ website:
         href: about.qmd
     right:
       - icon: github
-        href: https://github.com/danilyanedo7/ggplot-gallery
+        href: https://github.com/danilyanedo7/rvisualrecipes  
         aria-label: GitHub
 
   sidebar: false            
