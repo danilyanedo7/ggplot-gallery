@@ -1,0 +1,86 @@
+project:
+  type: website
+  output-dir: docs          
+
+website:
+  title: "R visual recipes"
+  description: "A curated collection of ggplot2 examples — from everyday charts to geospatial maps."
+  favicon: assets/img/favicon.png
+  site-url: https://danilyanedo7.github.io/rvisualrecipes  
+
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Charts"
+        menu:
+          - text: "Distributions"
+            href: plots/distributions/index.qmd
+          - text: "Relationships"
+            href: plots/relationships/index.qmd
+          - text: "Time Series"
+            href: plots/time-series/index.qmd
+          - text: "Composition"
+            href: plots/composition/index.qmd
+          - text: "Geospatial"
+            href: plots/geospatial/index.qmd
+      - text: "About"
+        href: about.qmd
+    right:
+      - icon: github
+        href: https://github.com/danilyanedo7/ggplot-gallery
+        aria-label: GitHub
+
+  sidebar: false            
+
+
+  page-footer:
+    left: "Built with [Quarto](https://quarto.org) · plots made in R [ggplot2](https://ggplot2.tidyverse.org)"
+    right: "© 2025 Edo Danilyan"
+
+ 
+  search:
+    location: navbar
+    type: overlay
+
+  
+  open-graph: true
+  twitter-card:
+    creator: "@edo_danilyan"
+
+
+format:
+  html:
+    theme:
+      - cosmo                         
+      - assets/scss/custom.scss       
+    code-fold: true                   
+    code-tools: true                  
+    code-summary: "Show code"         
+    code-overflow: scroll
+    code-line-numbers: false
+    highlight-style: github           
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    number-sections: false
+    df-print: kable
+    fig-align: center
+    fig-width: 7
+    fig-height: 4.5
+    fig-dpi: 150
+    fig-format: png
+    self-contained: false             
+
+
+knitr:
+  opts_chunk:
+    warning: false
+    message: false
+    comment: "#>"
+    fig.retina: 2
+
+
+execute:
+  freeze: auto                        
+  cache: true                        

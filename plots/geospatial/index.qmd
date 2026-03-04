@@ -1,0 +1,15 @@
+---
+title: "Geospatial"
+description: "Maps and spatial visualisations — choropleths, bubble maps, hex bins, cartograms, and raster overlays using sf, terra, and ggplot2."
+listing:
+  contents: "*.qmd"
+  type: grid
+  grid-columns: 3
+  image-height: "180px"
+  fields: [image, title, description, categories]
+  sort: "date desc"
+  filter-ui: false
+  sort-ui: false
+page-layout: full
+toc: false
+---

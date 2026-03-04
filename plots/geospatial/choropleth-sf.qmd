@@ -1,0 +1,146 @@
+---
+title: "Choropleth map with sf and ggplot2"
+description: >
+  A minimal workflow for reading a shapefile, joining data, and rendering
+  a publication-ready choropleth using geom_sf — no external tile service needed.
+
+categories:
+  - Geospatial
+  - Areal data
+
+tags: [choropleth, sf, geom_sf, maps, spatial]
+
+packages:
+  - ggplot2
+  - sf
+  - dplyr
+  - scales
+
+data:
+  name: "US State boundaries (tigris / Natural Earth)"
+  url: "https://github.com/ropensci/rnaturalearthdata"
+  license: "CC-BY"
+
+image: ../../assets/img/thumbs/choropleth-sf.png
+
+toc: true
+---
+
+```{=html}
+<div class="plot-meta">
+  <div class="meta-item">
+    <span class="meta-label">Packages</span>
+    <span class="meta-value">ggplot2, sf, dplyr, scales</span>
+  </div>
+  <div class="meta-item">
+    <span class="meta-label">Data</span>
+    <span class="meta-value">
+      <a href="https://github.com/ropensci/rnaturalearthdata">rnaturalearth</a>
+      (CC-BY)
+    </span>
+  </div>
+  <div class="meta-item">
+    <span class="meta-label">Tags</span>
+    <span class="meta-value">
+      <a class="tag" href="#">choropleth</a>
+      <a class="tag" href="#">sf</a>
+      <a class="tag" href="#">geospatial</a>
+    </span>
+  </div>
+</div>
+```
+
+## What this chart shows
+
+A **choropleth** fills polygons with a colour gradient scaled to a variable.
+The `{sf}` package handles all geometry, and `geom_sf()` slots directly into the
+ggplot2 layer system — no special projection tricks needed for most cases.
+
+## The plot
+
+```{r}
+#| label: fig-choropleth
+#| fig-cap: "Estimated 2022 population by US state. Alaska and Hawaii inset not shown."
+#| fig-alt: "Choropleth map of the continental US with states shaded by population."
+#| fig-width: 8
+#| fig-height: 5
+
+if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")
+pacman::p_load(ggplot2, sf, dplyr, scales, rnaturalearth, rnaturalearthdata)
+
+us_states <- rnaturalearth::ne_states(country = "united states of america",
+                                       returnclass = "sf") |>
+  filter(!name %in% c("Alaska", "Hawaii"))   
+
+# Fake data so replace with your own join key 
+set.seed(42)
+pop_data <- tibble::tibble(
+  name    = us_states$name,
+  pop_est = runif(nrow(us_states), 500000, 40000000)
+)
+
+us_map <- us_states |>
+  left_join(pop_data, by = "name")
+
+ggplot(us_map) +
+  geom_sf(aes(fill = pop_est), colour = "white", linewidth = 0.25) +
+  scale_fill_distiller(
+    palette  = "Blues",
+    direction = 1,
+    name     = "Population",
+    labels   = label_number(scale = 1e-6, suffix = "M"),
+    guide    = guide_colorbar(
+      barwidth  = unit(10, "lines"),
+      barheight = unit(0.5, "lines"),
+      title.position = "top",
+      title.hjust    = 0.5
+    )
+  ) +
+  coord_sf(crs = 5070) +     
+  theme_void(base_size = 12) +
+  theme(
+    legend.position   = "bottom",
+    legend.title      = element_text(size = 10, face = "bold"),
+    legend.text       = element_text(size = 9, colour = "#6b7280"),
+    plot.title        = element_text(face = "bold", size = 14, hjust = 0,
+                                     margin = margin(b = 4)),
+    plot.subtitle     = element_text(colour = "#6b7280", size = 11, hjust = 0,
+                                     margin = margin(b = 16)),
+    plot.caption      = element_text(colour = "#9ca3af", size = 9,  hjust = 0),
+    plot.margin       = margin(12, 12, 12, 12)
+  ) +
+  labs(
+    title    = "Population by US state",
+    subtitle = "Simulated data — replace pop_data with your own",
+    caption  = "Geometry: Natural Earth · Projection: EPSG:5070"
+  )
+```
+
+## Key coding notes
+
+**Always set a CRS with `coord_sf(crs = …)`.** The default (long/lat) distorts large areas. `5070` (Albers Equal Area) is the standard for the continental US. For Europe, try `3035`; for world maps, `"+proj=robin"` (Robinson) or `"+proj=moll"` (Mollweide) work well.
+
+**Join key hygiene.** Spatial joins fail silently if key spellings diverge. Use `anti_join()` after the join to inspect unmatched rows:
+
+```r
+anti_join(pop_data, us_states, by = "name")
+```
+
+**Colour scales.**  
+- `scale_fill_distiller()` (ColorBrewer) — sequential / diverging palettes, print-safe.  
+- `scale_fill_viridis_c()` — perceptually uniform, colour-blind safe.  
+- For diverging data centred on zero, use `scale_fill_distiller(palette = "RdBu")` with `limits = c(-max_val, max_val)`.
+
+**`linewidth` vs `size`.** In ggplot2 ≥ 3.4, polygon border thickness is `linewidth`, not `size`. Using `size` still works but raises a deprecation warning.
+
+## Variations to try
+
+- Add state labels with `geom_sf_text(aes(label = postal), size = 2.5)`.
+- Use `tigris::states()` for US Census-grade boundaries (includes water).
+- For point data over a base map, add a second `geom_sf()` layer.
+- Facet by year with `facet_wrap(~year)` for small-multiple time comparisons.
+
+## See also
+
+- [Bubble map](bubble-map.html) — point data sized by a variable  
+- [Hex-bin map](hexbin-map.html) — aggregate spatial density

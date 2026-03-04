@@ -1,0 +1,150 @@
+---
+
+title: "Grouped violin plot with overlaid box plot"
+description: >
+  Shows how to layer a half-violin and a narrow box plot to communicate
+  both the full distribution shape and summary statistics simultaneously.
+
+categories:
+  - Distributions         
+  - Continuous data       
+
+tags: [violin, boxplot, ggplot2, gghalves]
+
+
+packages:
+  - ggplot2
+  - gghalves
+  - palmerpenguins
+  - dplyr
+
+data:
+  name: "Palmer Penguins"
+  url: "https://allisonhorst.github.io/palmerpenguins/"
+  license: "CC-0"
+
+
+image: ../../assets/img/thumbs/violin-grouped.png  
+
+code-fold: true          
+toc: true
+---
+
+
+```{=html}
+<div class="plot-meta">
+  <div class="meta-item">
+    <span class="meta-label">Packages</span>
+    <span class="meta-value">ggplot2, gghalves, palmerpenguins, dplyr</span>
+  </div>
+  <div class="meta-item">
+    <span class="meta-label">Data</span>
+    <span class="meta-value">
+      <a href="https://allisonhorst.github.io/palmerpenguins/">Palmer Penguins</a>
+      (CC-0)
+    </span>
+  </div>
+  <div class="meta-item">
+    <span class="meta-label">Tags</span>
+    <span class="meta-value">
+      <a class="tag" href="#">violin</a>
+      <a class="tag" href="#">boxplot</a>
+      <a class="tag" href="#">distributions</a>
+    </span>
+  </div>
+</div>
+```
+
+## What this chart shows
+
+A **half-violin + box plot** combo gives you the best of both worlds:
+
+- The **violin** reveals the full probability density — useful for spotting multimodality or skew.
+- The **box plot** provides familiar summary statistics (median, IQR, outliers) anchored at the same x-position.
+- Splitting the violin to one side keeps the graphic uncluttered.
+
+Use this when you have a continuous variable split across a small number of groups (2–6 works well).
+
+## The plot
+
+```{r}
+#| label: fig-violin-grouped
+#| fig-cap: "Body mass (g) of three penguin species. Half-violin shows the density estimate; box plot shows median and IQR."
+#| fig-alt: "Half-violin plots with overlaid box plots comparing body mass across Adelie, Chinstrap, and Gentoo penguins."
+#| code-fold: true           
+#| code-summary: "Show code"
+
+library(ggplot2)
+library(gghalves)
+library(palmerpenguins)
+library(dplyr)
+
+species_pal <- c(
+  "Adelie"    = "#2563eb",
+  "Chinstrap" = "#f59e0b",
+  "Gentoo"    = "#10b981"
+)
+
+penguins |>
+  filter(!is.na(body_mass_g)) |>
+  ggplot(aes(x = species, y = body_mass_g, fill = species, colour = species)) +
+  gghalves::geom_half_violin(
+    side        = "r",
+    alpha       = 0.25,
+    trim        = FALSE,
+    scale       = "width",
+    colour      = NA
+  ) +
+  gghalves::geom_half_boxplot(
+    side         = "l",
+    width        = 0.25,
+    outlier.size = 1,
+    alpha        = 0.0,
+    notch        = FALSE,
+    errorbar.draw = TRUE,
+    errorbar.length = 0.15
+  ) +
+  geom_jitter(
+    width = 0.05, size = 0.9, alpha = 0.35, colour = "grey40"
+  ) +
+
+  scale_fill_manual(values = species_pal)   +
+  scale_colour_manual(values = species_pal) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position  = "none",
+    panel.grid.major.x = element_blank(),
+    axis.title.x     = element_blank(),
+    axis.text        = element_text(colour = "#374151"),
+    plot.title       = element_text(face = "bold", size = 14, hjust = 0),
+    plot.subtitle    = element_text(colour = "#6b7280", size = 11, hjust = 0),
+    plot.caption     = element_text(colour = "#9ca3af", size = 9,  hjust = 0)
+  ) +
+
+  labs(
+    title    = "Penguin body mass by species",
+    subtitle = "Palmer Station LTER, Antarctica (2007–2009)",
+    y        = "Body mass (g)",
+    caption  = "Data: Gorman et al. 2014 via {palmerpenguins}"
+  )
+```
+
+## Key coding notes
+
+**Why `gghalves`?** The package adds `geom_half_violin()` and `geom_half_boxplot()` which split each geom down the centre, letting you pair them without overlap. Install with `install.packages("gghalves")`.
+
+**Layer order matters.** Draw the violin first (bottom layer), then the box plot, then the points. Reversing this buries the data points under the violin fill.
+
+**Accessibility.** The palette above is colour-blind-friendly for the most common types of colour vision deficiency. Always pair colour with shape or position when possible.
+
+## Variations to try
+
+- Swap `side = "r"` / `"l"` to mirror the layout.
+- Replace `geom_jitter` with `ggbeeswarm::geom_beeswarm()` for non-overlapping points.
+- Facet by a second variable with `facet_wrap(~island)`.
+- Use `coord_flip()` for horizontal orientation with long category names.
+
+## See also
+
+- [Ridgeline plot](../distributions/ridgeline.html) — better for many groups (6+)  
+- [Density overlay](../distributions/density-overlay.html) — full violin without box

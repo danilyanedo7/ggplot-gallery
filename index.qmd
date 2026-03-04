@@ -1,0 +1,84 @@
+---
+title: ""
+page-layout: full
+toc: false
+code-tools: false
+---
+
+```{=html}
+<!-- HERO -->
+<div style="padding: 3.5rem 0 2rem; max-width:660px;">
+
+  <h1 style="font-size:2.4rem;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-bottom:1rem;">
+    A practical gallery<br>of data visualisations
+  </h1>
+  <p style="font-size:1.05rem;color:#4b5563;line-height:1.6;margin-bottom:1.5rem;">
+    Reproducible, annotated ggplot2 examples — from everyday bar charts to
+    spatial choropleth maps. Every plot includes runnable code, package notes,
+    and data source references.
+  </p>
+  <a href="plots/distributions/index.html" class="tag" style="font-size:.85rem;padding:.3em .8em;">Browse all charts →</a>
+</div>
+```
+
+## Chart categories
+
+```{=html}
+<div class="category-grid">
+  <a href="plots/distributions/index.html" class="category-tile">
+    <span class="tile-icon">📊</span>Distributions
+  </a>
+  <a href="plots/relationships/index.html" class="category-tile">
+    <span class="tile-icon">🔵</span>Relationships
+  </a>
+  <a href="plots/time-series/index.html" class="category-tile">
+    <span class="tile-icon">📈</span>Time Series
+  </a>
+  <a href="plots/composition/index.html" class="category-tile">
+    <span class="tile-icon">🥧</span>Composition
+  </a>
+  <a href="plots/geospatial/index.html" class="category-tile">
+    <span class="tile-icon">🗺️</span>Geospatial
+  </a>
+</div>
+```
+
+## Latest additions
+
+```{=html}
+<div class="gallery-grid latest-strip">
+
+  <a href="plots/distributions/violin-grouped.html" class="gallery-card">
+    <img src="assets/img/thumbs/violin-grouped.png" alt="Grouped violin plot" loading="lazy">
+    <div class="card-body">
+      <p class="card-title">Grouped violin plot</p>
+      <p class="card-meta">Distributions · ggplot2</p>
+    </div>
+  </a>
+
+  <a href="plots/geospatial/choropleth-sf.html" class="gallery-card">
+    <img src="assets/img/thumbs/choropleth-sf.png" alt="Choropleth with sf" loading="lazy">
+    <div class="card-body">
+      <p class="card-title">Choropleth with sf</p>
+      <p class="card-meta">Geospatial · sf · ggplot2</p>
+    </div>
+  </a>
+
+  <a href="plots/relationships/scatter-annotated.html" class="gallery-card">
+    <img src="assets/img/thumbs/scatter-annotated.png" alt="Annotated scatter" loading="lazy">
+    <div class="card-body">
+      <p class="card-title">Annotated scatter</p>
+      <p class="card-meta">Relationships · ggrepel</p>
+    </div>
+  </a>
+
+  <a href="plots/time-series/line-multi.html" class="gallery-card">
+    <img src="assets/img/thumbs/line-multi.png" alt="Multi-line time series" loading="lazy">
+    <div class="card-body">
+      <p class="card-title">Multi-line time series</p>
+      <p class="card-meta">Time Series · ggplot2</p>
+    </div>
+  </a>
+
+</div>
+```

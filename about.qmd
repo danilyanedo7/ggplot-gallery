@@ -1,0 +1,33 @@
+---
+title: "What is this?"
+toc: true
+---
+
+A personal, opinionated reference collection of [ggplot2](https://ggplot2.tidyverse.org) charts built in R.
+Every entry is a self-contained, reproducible example — copy the code, run it, and it works.
+
+## How to use it
+
+Each plot page contains:
+
+1. A **short description** of when and why to use the chart type
+2. A **metadata strip** listing packages, data source, and taxonomy tags
+3. A **runnable code chunk** (folded by default — click *Show code* to expand)
+4. **Key coding notes** explaining non-obvious decisions
+5. **Variations** and links to related charts
+
+
+## Tech stack
+
+| Tool | Purpose |
+|------|---------|
+| [Quarto](https://quarto.org) | Site engine, code folding, listings |
+| [ggplot2](https://ggplot2.tidyverse.org) | All charts |
+| [sf](https://r-spatial.github.io/sf/) | Geospatial geometry |
+| Bootstrap 5 (cosmo) + custom SCSS | Styling |
+| GitHub Actions + GitHub Pages | CI/CD deployment |
+
+## Contributing
+
+Spotted an error or want to suggest a chart type?
+Open an issue on [GitHub](https://github.com/danilyanedo7/ggplot-gallery).
