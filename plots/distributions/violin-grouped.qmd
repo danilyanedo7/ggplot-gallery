@@ -1,5 +1,4 @@
 ---
-
 title: "Grouped violin plot with overlaid box plot"
 description: >
   Shows how to layer a half-violin and a narrow box plot to communicate

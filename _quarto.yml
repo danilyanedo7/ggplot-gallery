@@ -82,7 +82,7 @@ knitr:
 
 
 execute:
-  freeze: auto                        
+  freeze: false                        
   cache: true      
   
   
